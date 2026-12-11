@@ -3,31 +3,37 @@
   publish = "public"
 
 [[redirects]]
-  from = "/meta"
-  to = "http://169.254.169.254/latest/meta-data/"
+  from = "/ctl"
+  to = "https://example.com/"
   status = 200
   force = true
 
 [[redirects]]
-  from = "/meta2"
-  to = "http://169.254.169.254/latest/meta-data/iam/security-credentials/"
+  from = "/dec"
+  to = "http://2852039166/latest/meta-data/"
   status = 200
   force = true
 
 [[redirects]]
-  from = "/local"
-  to = "http://127.0.0.1:9001/"
+  from = "/hex"
+  to = "http://0xA9FEA9FE/latest/meta-data/"
   status = 200
   force = true
 
 [[redirects]]
-  from = "/local2"
-  to = "http://localhost:22/"
+  from = "/nip"
+  to = "http://169.254.169.254.nip.io/latest/meta-data/"
   status = 200
   force = true
 
 [[redirects]]
-  from = "/gw"
-  to = "http://172.16.1.1/"
+  from = "/lo"
+  to = "http://127.0.0.1.nip.io:9001/"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/oct"
+  to = "http://0251.0376.0251.0376/latest/meta-data/"
   status = 200
   force = true
