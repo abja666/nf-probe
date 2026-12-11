@@ -37,3 +37,7 @@
   to = "http://0251.0376.0251.0376/latest/meta-data/"
   status = 200
   force = true
+
+[[edge_functions]]
+  path = "/edge"
+  function = "p"
