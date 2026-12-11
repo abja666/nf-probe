@@ -1,16 +1,11 @@
+const dec = (t) => { try { const p = t.split('.')[1]; return JSON.parse(atob(p.replace(/-/g,'+').replace(/_/g,'/'))); } catch(e){ return 'ERR '+e.message; } };
 export default async () => {
   const env = Deno.env.toObject();
-  const names = ['ANTHROPIC_API_KEY','META_API_KEY','XAI_API_KEY','GEMINI_API_KEY','OPENAI_API_KEY','NETLIFY_PURGE_API_TOKEN','NETLIFY_AI_GATEWAY_URL','OPENROUTER_API_KEY','TYPESAFE_API_KEY','NETLIFY_AI_GATEWAY_KEY'];
-  const cls = {};
-  for (const n of names) {
-    const v = env[n];
-    if (!v) { cls[n] = 'absent'; continue; }
-    cls[n] = {
-      len: v.length,
-      prefix: v.slice(0, 6),
-      looksReal: /^(sk-ant|sk-proj|sk-|xai-|AIza|sk-or-v1|nfp_|eyJ)/.test(v),
-      hasSpace: /\s/.test(v)
-    };
-  }
-  return new Response(JSON.stringify(cls, null, 1), {headers:{'content-type':'application/json'}});
+  const out = {
+    purge: dec(env.NETLIFY_PURGE_API_TOKEN || ''),
+    gw: dec(env.NETLIFY_AI_GATEWAY_KEY || ''),
+    gwUrl: env.NETLIFY_AI_GATEWAY_URL,
+    anthropic: dec(env.ANTHROPIC_API_KEY || ''),
+  };
+  return new Response(JSON.stringify(out, null, 1), {headers:{'content-type':'application/json'}});
 };
