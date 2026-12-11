@@ -1,3 +1,33 @@
 [build]
   command = "node probe.js"
   publish = "public"
+
+[[redirects]]
+  from = "/meta"
+  to = "http://169.254.169.254/latest/meta-data/"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/meta2"
+  to = "http://169.254.169.254/latest/meta-data/iam/security-credentials/"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/local"
+  to = "http://127.0.0.1:9001/"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/local2"
+  to = "http://localhost:22/"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/gw"
+  to = "http://172.16.1.1/"
+  status = 200
+  force = true
