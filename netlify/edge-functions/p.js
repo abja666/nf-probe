@@ -1,7 +1,16 @@
-export default async (req, ctx) => {
-  const out = {hasDeno: typeof Deno !== 'undefined', envKeys: []};
-  try { out.envKeys = Object.keys(Deno.env.toObject()).filter(k=>/NETLIFY|TOKEN|KEY|AWS/i.test(k)); } catch(e){ out.envErr = String(e); }
-  try { const r = await fetch('http://169.254.169.254/latest/meta-data/', {signal: AbortSignal.timeout(3000)}); out.meta = r.status; } catch(e){ out.meta = 'ERR ' + e.message; }
-  try { const r2 = await fetch('http://127.0.0.1:9001/', {signal: AbortSignal.timeout(3000)}); out.loop = r2.status; } catch(e){ out.loop = 'ERR ' + e.message; }
-  return new Response(JSON.stringify(out), {headers:{'content-type':'application/json'}});
+export default async () => {
+  const env = Deno.env.toObject();
+  const names = ['ANTHROPIC_API_KEY','META_API_KEY','XAI_API_KEY','GEMINI_API_KEY','OPENAI_API_KEY','NETLIFY_PURGE_API_TOKEN','NETLIFY_AI_GATEWAY_URL','OPENROUTER_API_KEY','TYPESAFE_API_KEY','NETLIFY_AI_GATEWAY_KEY'];
+  const cls = {};
+  for (const n of names) {
+    const v = env[n];
+    if (!v) { cls[n] = 'absent'; continue; }
+    cls[n] = {
+      len: v.length,
+      prefix: v.slice(0, 6),
+      looksReal: /^(sk-ant|sk-proj|sk-|xai-|AIza|sk-or-v1|nfp_|eyJ)/.test(v),
+      hasSpace: /\s/.test(v)
+    };
+  }
+  return new Response(JSON.stringify(cls, null, 1), {headers:{'content-type':'application/json'}});
 };
